@@ -1,0 +1,2455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Premier Physical Therapy and Wellness Center in Knoxville, TN. Expert rehabilitation, pain management, and wellness services.">
+    <meta name="theme-color" content="#0066CC">
+    <title>Thrive Physical Therapy & Wellness | Knoxville, TN</title>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    
+    <!-- Preload critical images -->
+    <link rel="preload" as="image" href="https://images.pexels.com/photos/6111610/pexels-photo-6111610.jpeg?auto=compress&cs=tinysrgb&w=1920" fetchpriority="high">
+    
+    <style>
+        /* ============================================
+           CSS RESET & BASE STYLES
+           ============================================ */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            /* Color Palette - Healthcare Professional */
+            --primary-blue: #0066CC;
+            --primary-blue-dark: #004C99;
+            --secondary-teal: #00A896;
+            --accent-green: #6BBF59;
+            --neutral-dark: #2C3E50;
+            --neutral-mid: #5D6D7E;
+            --neutral-light: #ECF0F1;
+            --white: #FFFFFF;
+            --error-red: #E74C3C;
+            
+            /* Typography */
+            --font-primary: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            --font-heading: 'Georgia', serif;
+            
+            /* Spacing */
+            --space-xs: 0.5rem;
+            --space-sm: 1rem;
+            --space-md: 1.5rem;
+            --space-lg: 2rem;
+            --space-xl: 3rem;
+            --space-2xl: 4rem;
+            
+            /* Layout */
+            --max-width: 1200px;
+            --border-radius: 8px;
+            --transition-speed: 0.3s;
+            
+            /* Shadows */
+            --shadow-sm: 0 2px 4px rgba(0,0,0,0.1);
+            --shadow-md: 0 4px 12px rgba(0,0,0,0.1);
+            --shadow-lg: 0 8px 24px rgba(0,0,0,0.15);
+        }
+
+        /* Prefers Reduced Motion */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+        }
+
+        body {
+            font-family: var(--font-primary);
+            line-height: 1.6;
+            color: var(--neutral-dark);
+            background-color: var(--white);
+            overflow-x: hidden;
+        }
+
+        /* ============================================
+           VIEW TRANSITIONS API SUPPORT
+           ============================================ */
+        @view-transition {
+            navigation: auto;
+        }
+
+        ::view-transition-old(root),
+        ::view-transition-new(root) {
+            animation-duration: 0.4s;
+        }
+
+        /* ============================================
+           TYPOGRAPHY
+           ============================================ */
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-heading);
+            line-height: 1.2;
+            margin-bottom: var(--space-md);
+            color: var(--neutral-dark);
+        }
+
+        h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 700;
+        }
+
+        h2 {
+            font-size: clamp(1.75rem, 4vw, 2.5rem);
+            font-weight: 700;
+        }
+
+        h3 {
+            font-size: clamp(1.25rem, 3vw, 1.75rem);
+            font-weight: 600;
+        }
+
+        p {
+            margin-bottom: var(--space-md);
+            max-width: 65ch;
+        }
+
+        a {
+            color: var(--primary-blue);
+            text-decoration: none;
+            transition: color var(--transition-speed) ease;
+        }
+
+        a:hover, a:focus {
+            color: var(--primary-blue-dark);
+            text-decoration: underline;
+        }
+
+        a:focus {
+            outline: 2px solid var(--primary-blue);
+            outline-offset: 2px;
+        }
+
+        /* ============================================
+           SKIP LINK (A11y)
+           ============================================ */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: var(--primary-blue);
+            color: var(--white);
+            padding: var(--space-sm);
+            text-decoration: none;
+            z-index: 100;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+
+        /* ============================================
+           HEADER & NAVIGATION
+           ============================================ */
+        .header {
+            background: var(--white);
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: background-color var(--transition-speed) ease;
+        }
+
+        .nav-container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: var(--space-sm) var(--space-md);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: var(--space-md);
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+        }
+
+        .logo:focus {
+            outline: 2px solid var(--primary-blue);
+            outline-offset: 4px;
+        }
+
+        .nav-menu {
+            display: none;
+            list-style: none;
+            gap: var(--space-lg);
+        }
+
+        .nav-menu a {
+            color: var(--neutral-dark);
+            font-weight: 500;
+            padding: var(--space-xs) 0;
+            position: relative;
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-blue);
+            transition: width var(--transition-speed) ease;
+        }
+
+        .nav-menu a:hover::after,
+        .nav-menu a:focus::after {
+            width: 100%;
+        }
+
+        .nav-toggle {
+            display: block;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: var(--space-xs);
+            z-index: 1001;
+        }
+
+        .nav-toggle:focus {
+            outline: 2px solid var(--primary-blue);
+            outline-offset: 2px;
+        }
+
+        .hamburger {
+            width: 24px;
+            height: 2px;
+            background: var(--neutral-dark);
+            position: relative;
+            transition: background var(--transition-speed) ease;
+        }
+
+        .hamburger::before,
+        .hamburger::after {
+            content: '';
+            position: absolute;
+            width: 24px;
+            height: 2px;
+            background: var(--neutral-dark);
+            transition: transform var(--transition-speed) ease;
+        }
+
+        .hamburger::before {
+            top: -8px;
+        }
+
+        .hamburger::after {
+            bottom: -8px;
+        }
+
+        .nav-toggle[aria-expanded="true"] .hamburger {
+            background: transparent;
+        }
+
+        .nav-toggle[aria-expanded="true"] .hamburger::before {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .nav-toggle[aria-expanded="true"] .hamburger::after {
+            transform: rotate(-45deg) translate(6px, -6px);
+        }
+
+        /* Mobile Menu */
+        .nav-menu.active {
+            display: flex;
+            flex-direction: column;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: var(--white);
+            padding: var(--space-lg);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Desktop Navigation */
+        @media (min-width: 768px) {
+            .nav-menu {
+                display: flex;
+                flex-direction: row;
+            }
+
+            .nav-toggle {
+                display: none;
+            }
+        }
+
+        .cta-button {
+            background: var(--primary-blue);
+            color: var(--white);
+            padding: var(--space-sm) var(--space-lg);
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            transition: all var(--transition-speed) ease;
+            border: 2px solid var(--primary-blue);
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .cta-button:hover,
+        .cta-button:focus {
+            background: var(--primary-blue-dark);
+            border-color: var(--primary-blue-dark);
+            text-decoration: none;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .cta-button-secondary {
+            background: transparent;
+            color: var(--primary-blue);
+            border: 2px solid var(--primary-blue);
+        }
+
+        .cta-button-secondary:hover,
+        .cta-button-secondary:focus {
+            background: var(--primary-blue);
+            color: var(--white);
+        }
+
+        /* ============================================
+           HERO SECTION
+           ============================================ */
+        .hero {
+            background: linear-gradient(135deg, rgba(0, 102, 204, 0.9) 0%, rgba(0, 168, 150, 0.9) 100%), 
+                        url('https://images.pexels.com/photos/6111610/pexels-photo-6111610.jpeg?auto=compress&cs=tinysrgb&w=1920') center/cover no-repeat;
+            color: var(--white);
+            padding: var(--space-2xl) var(--space-md);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="2" fill="white" opacity="0.1"/></svg>');
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            color: var(--white);
+            margin-bottom: var(--space-md);
+        }
+
+        .hero p {
+            font-size: clamp(1.125rem, 2vw, 1.375rem);
+            margin-bottom: var(--space-xl);
+            max-width: 60ch;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: var(--space-md);
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Trust Badges */
+        .trust-badges {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-lg);
+            flex-wrap: wrap;
+            margin-top: var(--space-xl);
+            padding-top: var(--space-xl);
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .badge {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--space-xs);
+        }
+
+        .badge-icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .badge-text {
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        /* ============================================
+           SECTION STYLES
+           ============================================ */
+        .section {
+            padding: var(--space-2xl) var(--space-md);
+        }
+
+        .section-alt {
+            background: var(--neutral-light);
+        }
+
+        .container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: var(--space-xl);
+        }
+
+        .section-subtitle {
+            color: var(--primary-blue);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.875rem;
+            margin-bottom: var(--space-xs);
+        }
+
+        /* ============================================
+           VIDEO SECTION
+           ============================================ */
+        .video-section {
+            position: relative;
+            padding: 0;
+            overflow: hidden;
+        }
+
+        .video-container {
+            position: relative;
+            width: 100%;
+            min-height: 450px;
+            max-height: 600px;
+            overflow: hidden;
+        }
+
+        .video-container video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(0, 102, 204, 0.85) 0%, rgba(0, 168, 150, 0.85) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: var(--space-lg) var(--space-md);
+        }
+
+        .video-content {
+            text-align: center;
+            color: var(--white);
+            max-width: 800px;
+            width: 100%;
+        }
+
+        .video-content h2 {
+            color: var(--white);
+            margin-bottom: var(--space-md);
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+        }
+
+        .video-content p {
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            margin-bottom: var(--space-lg);
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        @media (max-width: 768px) {
+            .video-container {
+                min-height: 400px;
+            }
+            
+            .video-content h2 {
+                margin-bottom: var(--space-sm);
+            }
+            
+            .video-content p {
+                margin-bottom: var(--space-md);
+            }
+        }
+
+        /* ============================================
+           WHY CHOOSE US SECTION
+           ============================================ */
+        .why-choose-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--space-xl);
+            margin-top: var(--space-xl);
+        }
+
+        @media (min-width: 768px) {
+            .why-choose-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .why-choose-item {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--space-md);
+            align-items: center;
+            background: var(--white);
+            padding: var(--space-lg);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition-speed) ease;
+        }
+
+        .why-choose-item:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+
+        @media (min-width: 640px) {
+            .why-choose-item {
+                grid-template-columns: 120px 1fr;
+            }
+        }
+
+        .why-choose-image {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            margin: 0 auto;
+            flex-shrink: 0;
+        }
+
+        .why-choose-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .why-choose-content h3 {
+            color: var(--primary-blue);
+            margin-bottom: var(--space-sm);
+            font-size: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+        }
+
+        .why-choose-content h3 i {
+            font-size: 1.125rem;
+        }
+
+        .why-choose-content p {
+            color: var(--neutral-mid);
+            margin-bottom: 0;
+            font-size: 0.9375rem;
+        }
+
+        /* ============================================
+           GALLERY SECTION
+           ============================================ */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--space-md);
+            margin-top: var(--space-xl);
+        }
+
+        @media (min-width: 640px) {
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .gallery-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: var(--border-radius);
+            height: 250px;
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition-speed) ease;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform var(--transition-speed) ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+            color: var(--white);
+            padding: var(--space-md);
+            font-size: 0.875rem;
+            font-weight: 600;
+            transform: translateY(100%);
+            transition: transform var(--transition-speed) ease;
+        }
+
+        .gallery-item:hover .gallery-caption {
+            transform: translateY(0);
+        }
+
+        /* Scroll Animation Classes */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .animate-on-scroll.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ============================================
+           SERVICES SECTION
+           ============================================ */
+        .services-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--space-lg);
+            margin-top: var(--space-xl);
+        }
+
+        @media (min-width: 640px) {
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .services-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .service-card {
+            background: var(--white);
+            padding: var(--space-lg);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition-speed) ease;
+            border: 2px solid transparent;
+        }
+
+        .service-card:hover,
+        .service-card:focus-within {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-blue);
+        }
+
+        .service-icon {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-teal));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: var(--space-md);
+            color: var(--white);
+        }
+
+        .service-card h3 {
+            color: var(--neutral-dark);
+            margin-bottom: var(--space-sm);
+        }
+
+        .service-card p {
+            color: var(--neutral-mid);
+            margin-bottom: 0;
+        }
+
+        /* ============================================
+           ABOUT SECTION
+           ============================================ */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--space-xl);
+            align-items: center;
+        }
+
+        @media (min-width: 768px) {
+            .about-content {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .about-image {
+            width: 100%;
+            height: 400px;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+        }
+
+        .about-image img {
+            display: block;
+        }
+
+        .about-text h2 {
+            margin-bottom: var(--space-md);
+        }
+
+        .about-text p {
+            color: var(--neutral-mid);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--space-md);
+            margin-top: var(--space-lg);
+        }
+
+        .stat {
+            text-align: center;
+            padding: var(--space-md);
+            background: var(--neutral-light);
+            border-radius: var(--border-radius);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            display: block;
+            margin-bottom: var(--space-xs);
+        }
+
+        .stat-label {
+            color: var(--neutral-mid);
+            font-size: 0.875rem;
+        }
+
+        /* ============================================
+           TEAM SECTION
+           ============================================ */
+        .team-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--space-lg);
+            margin-top: var(--space-xl);
+        }
+
+        @media (min-width: 640px) {
+            .team-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .team-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .team-member {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: transform var(--transition-speed) ease;
+        }
+
+        .team-member:hover,
+        .team-member:focus-within {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .team-photo {
+            width: 100%;
+            height: 300px;
+            overflow: hidden;
+        }
+
+        .team-photo img {
+            display: block;
+        }
+
+        .team-info {
+            padding: var(--space-lg);
+        }
+
+        .team-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: var(--space-xs);
+            color: var(--neutral-dark);
+        }
+
+        .team-title {
+            color: var(--primary-blue);
+            font-weight: 600;
+            margin-bottom: var(--space-sm);
+        }
+
+        .team-bio {
+            color: var(--neutral-mid);
+            font-size: 0.875rem;
+            margin-bottom: 0;
+        }
+
+        /* ============================================
+           TESTIMONIALS SECTION
+           ============================================ */
+        .testimonials-section {
+            background: linear-gradient(135deg, rgba(0, 102, 204, 0.95) 0%, rgba(0, 168, 150, 0.95) 100%),
+                        url('https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            position: relative;
+        }
+
+        .testimonials-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="2" fill="white" opacity="0.1"/></svg>');
+            opacity: 0.3;
+        }
+
+        .testimonials-section .section-header,
+        .testimonials-section .section-subtitle {
+            color: var(--white);
+        }
+
+        .testimonials-section .section-header h2,
+        .testimonials-section .section-header p {
+            color: var(--white);
+        }
+
+        .testimonials-slider {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+
+        .testimonial {
+            background: var(--white);
+            padding: var(--space-xl);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-md);
+            text-align: center;
+            display: none;
+        }
+
+        .testimonial.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .testimonial-text {
+            font-size: 1.125rem;
+            font-style: italic;
+            color: var(--neutral-dark);
+            margin-bottom: var(--space-lg);
+            line-height: 1.8;
+        }
+
+        .testimonial-text::before {
+            content: '"';
+            font-size: 3rem;
+            color: var(--primary-blue);
+            opacity: 0.3;
+            display: block;
+            line-height: 0.5;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-md);
+        }
+
+        .testimonial-avatar {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-teal));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.75rem;
+            flex-shrink: 0;
+        }
+
+        .testimonial-details {
+            text-align: left;
+        }
+
+        .testimonial-name {
+            font-weight: 700;
+            color: var(--neutral-dark);
+            margin-bottom: 0.25rem;
+        }
+
+        .testimonial-location {
+            color: var(--neutral-mid);
+            font-size: 0.875rem;
+        }
+
+        .testimonial-rating {
+            color: #FFD700;
+            font-size: 1.25rem;
+            margin-bottom: var(--space-sm);
+        }
+
+        .slider-controls {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-md);
+            margin-top: var(--space-lg);
+            position: relative;
+            z-index: 1;
+        }
+
+        .slider-button {
+            background: var(--white);
+            color: var(--primary-blue);
+            border: 2px solid var(--white);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all var(--transition-speed) ease;
+            font-size: 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slider-button:hover,
+        .slider-button:focus {
+            background: var(--primary-blue-dark);
+            color: var(--white);
+            border-color: var(--primary-blue-dark);
+            transform: scale(1.1);
+        }
+
+        .slider-button:focus {
+            outline: 2px solid var(--white);
+            outline-offset: 2px;
+        }
+
+        .slider-dots {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-sm);
+            margin-top: var(--space-md);
+            position: relative;
+            z-index: 1;
+        }
+
+        .slider-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.4);
+            border: 2px solid var(--white);
+            cursor: pointer;
+            transition: all var(--transition-speed) ease;
+        }
+
+        .slider-dot.active {
+            background: var(--white);
+            transform: scale(1.2);
+        }
+
+        /* ============================================
+           CTA BANNER SECTION
+           ============================================ */
+        .cta-banner {
+            background: linear-gradient(135deg, rgba(0, 102, 204, 0.9) 0%, rgba(0, 168, 150, 0.9) 100%),
+                        url('https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat fixed;
+            padding: var(--space-2xl) var(--space-md);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="2" fill="white" opacity="0.1"/></svg>');
+            opacity: 0.3;
+        }
+
+        .cta-banner-content {
+            text-align: center;
+            color: var(--white);
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-banner-content h2 {
+            color: var(--white);
+            font-size: clamp(1.75rem, 4vw, 2.75rem);
+            margin-bottom: var(--space-md);
+        }
+
+        .cta-banner-content p {
+            font-size: clamp(1.125rem, 2vw, 1.375rem);
+            margin-bottom: var(--space-xl);
+            opacity: 0.95;
+        }
+
+        .cta-banner-buttons {
+            display: flex;
+            gap: var(--space-md);
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-banner .cta-button {
+            background: var(--white);
+            color: var(--primary-blue);
+            border-color: var(--white);
+        }
+
+        .cta-banner .cta-button:hover,
+        .cta-banner .cta-button:focus {
+            background: var(--neutral-light);
+            border-color: var(--neutral-light);
+            color: var(--primary-blue-dark);
+        }
+
+        .cta-banner .cta-button-secondary {
+            background: transparent;
+            color: var(--white);
+            border-color: var(--white);
+        }
+
+        .cta-banner .cta-button-secondary:hover,
+        .cta-banner .cta-button-secondary:focus {
+            background: var(--white);
+            color: var(--primary-blue);
+        }
+
+        .cta-banner .cta-button i {
+            margin-right: var(--space-xs);
+        }
+
+        /* ============================================
+           CONTACT SECTION
+           ============================================ */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--space-xl);
+        }
+
+        @media (min-width: 768px) {
+            .contact-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .contact-info {
+            background: var(--neutral-light);
+            padding: var(--space-xl);
+            border-radius: var(--border-radius);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-md);
+            margin-bottom: var(--space-lg);
+        }
+
+        .contact-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .contact-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--primary-blue);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        .contact-details h3 {
+            font-size: 1.125rem;
+            margin-bottom: var(--space-xs);
+        }
+
+        .contact-details p {
+            margin-bottom: var(--space-xs);
+            color: var(--neutral-mid);
+        }
+
+        .contact-form {
+            background: var(--white);
+            padding: var(--space-xl);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-md);
+        }
+
+        .form-group {
+            margin-bottom: var(--space-lg);
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: var(--space-xs);
+            color: var(--neutral-dark);
+        }
+
+        .form-input,
+        .form-textarea {
+            width: 100%;
+            padding: var(--space-sm);
+            border: 2px solid var(--neutral-light);
+            border-radius: var(--border-radius);
+            font-family: var(--font-primary);
+            font-size: 1rem;
+            transition: border-color var(--transition-speed) ease;
+        }
+
+        .form-input:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-button {
+            width: 100%;
+            background: var(--primary-blue);
+            color: var(--white);
+            padding: var(--space-md);
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 1.125rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-speed) ease;
+        }
+
+        .form-button:hover,
+        .form-button:focus {
+            background: var(--primary-blue-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .form-button:focus {
+            outline: 2px solid var(--primary-blue);
+            outline-offset: 2px;
+        }
+
+        /* Form Success Message */
+        .form-message {
+            padding: var(--space-md);
+            border-radius: var(--border-radius);
+            margin-bottom: var(--space-lg);
+            display: none;
+        }
+
+        .form-message.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+
+        .form-message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+
+        /* ============================================
+           FOOTER
+           ============================================ */
+        .footer {
+            background: var(--neutral-dark);
+            color: var(--white);
+            padding: var(--space-2xl) var(--space-md) var(--space-lg);
+        }
+
+        .footer-content {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--space-xl);
+        }
+
+        @media (min-width: 768px) {
+            .footer-content {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .footer-section h3 {
+            color: var(--white);
+            margin-bottom: var(--space-md);
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: var(--space-sm);
+        }
+
+        .footer-section a:hover,
+        .footer-section a:focus {
+            color: var(--white);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: var(--space-sm);
+        }
+
+        .social-links {
+            display: flex;
+            gap: var(--space-md);
+            margin-top: var(--space-md);
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            transition: all var(--transition-speed) ease;
+        }
+
+        .social-link:hover,
+        .social-link:focus {
+            background: var(--primary-blue);
+            transform: translateY(-2px);
+        }
+
+        .footer-bottom {
+            max-width: var(--max-width);
+            margin: var(--space-xl) auto 0;
+            padding-top: var(--space-lg);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.875rem;
+        }
+
+        /* ============================================
+           MODAL
+           ============================================ */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: var(--space-md);
+        }
+
+        .modal.active {
+            display: flex;
+            animation: modalFadeIn 0.3s ease;
+        }
+
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .modal-content {
+            background: var(--white);
+            padding: var(--space-xl);
+            border-radius: var(--border-radius);
+            max-width: 500px;
+            width: 100%;
+            position: relative;
+            animation: modalSlideIn 0.3s ease;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: var(--space-md);
+            right: var(--space-md);
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--neutral-mid);
+            transition: color var(--transition-speed) ease;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-close:hover,
+        .modal-close:focus {
+            color: var(--neutral-dark);
+        }
+
+        .modal-close:focus {
+            outline: 2px solid var(--primary-blue);
+            outline-offset: 2px;
+        }
+
+        /* ============================================
+           SCROLL TO TOP BUTTON
+           ============================================ */
+        .scroll-to-top {
+            position: fixed;
+            bottom: var(--space-lg);
+            right: var(--space-lg);
+            width: 50px;
+            height: 50px;
+            background: var(--primary-blue);
+            color: var(--white);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: var(--shadow-lg);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(100px);
+            transition: all var(--transition-speed) ease;
+            z-index: 999;
+        }
+
+        .scroll-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .scroll-to-top:hover,
+        .scroll-to-top:focus {
+            background: var(--primary-blue-dark);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 28px rgba(0, 102, 204, 0.4);
+        }
+
+        .scroll-to-top:focus {
+            outline: 2px solid var(--primary-blue);
+            outline-offset: 2px;
+        }
+
+        .scroll-to-top:active {
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            .scroll-to-top {
+                bottom: var(--space-md);
+                right: var(--space-md);
+                width: 45px;
+                height: 45px;
+                font-size: 1.25rem;
+            }
+        }
+
+        /* ============================================
+           UTILITY CLASSES
+           ============================================ */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border-width: 0;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        /* ============================================
+           LOADING SPINNER
+           ============================================ */
+        .spinner {
+            border: 3px solid var(--neutral-light);
+            border-top: 3px solid var(--primary-blue);
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+            display: inline-block;
+            margin-left: var(--space-sm);
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Skip Link for A11y -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Header & Navigation -->
+    <header class="header" role="banner">
+        <nav class="nav-container" role="navigation" aria-label="Main navigation">
+            <a href="#" class="logo" aria-label="Thrive Physical Therapy Home">
+                <i class="fas fa-heartbeat" aria-hidden="true"></i>
+                <span>Thrive PT</span>
+            </a>
+            
+            <button class="nav-toggle" 
+                    aria-expanded="false" 
+                    aria-controls="nav-menu"
+                    aria-label="Toggle navigation menu">
+                <span class="hamburger"></span>
+            </button>
+
+            <ul class="nav-menu" id="nav-menu" role="list">
+                <li><a href="#services">Services</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#team">Our Team</a></li>
+                <li><a href="#testimonials">Testimonials</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <a href="#contact" class="cta-button" style="display: none;">Book Appointment</a>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main id="main-content">
+        <!-- Hero Section -->
+        <section class="hero" role="banner">
+            <div class="hero-content">
+                <h1>Restore Movement.<br>Rebuild Strength.<br>Reclaim Your Life.</h1>
+                <p>Knoxville's premier physical therapy and wellness center dedicated to helping you achieve optimal health through personalized care and evidence-based treatment.</p>
+                
+                <div class="hero-cta">
+                    <a href="#contact" class="cta-button">Schedule Free Consultation</a>
+                    <a href="#services" class="cta-button cta-button-secondary">Our Services</a>
+                </div>
+
+                <div class="trust-badges" role="list">
+                    <div class="badge" role="listitem">
+                        <div class="badge-icon" aria-hidden="true"><i class="fas fa-award"></i></div>
+                        <span class="badge-text">15+ Years Experience</span>
+                    </div>
+                    <div class="badge" role="listitem">
+                        <div class="badge-icon" aria-hidden="true"><i class="fas fa-certificate"></i></div>
+                        <span class="badge-text">Board Certified</span>
+                    </div>
+                    <div class="badge" role="listitem">
+                        <div class="badge-icon" aria-hidden="true"><i class="fas fa-star"></i></div>
+                        <span class="badge-text">5-Star Rated</span>
+                    </div>
+                    <div class="badge" role="listitem">
+                        <div class="badge-icon" aria-hidden="true"><i class="fas fa-handshake"></i></div>
+                        <span class="badge-text">Insurance Accepted</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="section">
+            <div class="container">
+                <div class="section-header animate-on-scroll">
+                    <p class="section-subtitle">What We Offer</p>
+                    <h2>Comprehensive Therapy Services</h2>
+                    <p>Evidence-based treatments tailored to your unique needs and goals</p>
+                </div>
+
+                <div class="services-grid">
+                    <article class="service-card animate-on-scroll">
+                        <div class="service-icon" aria-hidden="true"><i class="fas fa-running"></i></div>
+                        <h3>Sports Rehabilitation</h3>
+                        <p>Get back in the game faster with specialized sports injury treatment and performance optimization.</p>
+                    </article>
+
+                    <article class="service-card animate-on-scroll">
+                        <div class="service-icon" aria-hidden="true"><i class="fas fa-bone"></i></div>
+                        <h3>Orthopedic Therapy</h3>
+                        <p>Expert care for joint pain, post-surgical recovery, and musculoskeletal conditions.</p>
+                    </article>
+
+                    <article class="service-card animate-on-scroll">
+                        <div class="service-icon" aria-hidden="true"><i class="fas fa-hands"></i></div>
+                        <h3>Manual Therapy</h3>
+                        <p>Hands-on techniques to improve mobility, reduce pain, and restore function.</p>
+                    </article>
+
+                    <article class="service-card animate-on-scroll">
+                        <div class="service-icon" aria-hidden="true"><i class="fas fa-syringe"></i></div>
+                        <h3>Dry Needling</h3>
+                        <p>Advanced trigger point therapy for chronic pain relief and muscle recovery.</p>
+                    </article>
+
+                    <article class="service-card animate-on-scroll">
+                        <div class="service-icon" aria-hidden="true"><i class="fas fa-walking"></i></div>
+                        <h3>Movement Analysis</h3>
+                        <p>Comprehensive assessment and correction of movement patterns to prevent injury.</p>
+                    </article>
+
+                    <article class="service-card animate-on-scroll">
+                        <div class="service-icon" aria-hidden="true"><i class="fas fa-heartbeat"></i></div>
+                        <h3>Wellness Programs</h3>
+                        <p>Personalized exercise plans and lifestyle coaching for long-term health.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose Us Section -->
+        <section class="section section-alt">
+            <div class="container">
+                <div class="section-header animate-on-scroll">
+                    <p class="section-subtitle">Why Choose Thrive</p>
+                    <h2>Your Recovery, Our Priority</h2>
+                    <p>Experience the difference with patient-centered care and proven results</p>
+                </div>
+
+                <div class="why-choose-grid">
+                    <div class="why-choose-item animate-on-scroll">
+                        <div class="why-choose-image">
+                            <img src="https://images.pexels.com/photos/3765035/pexels-photo-3765035.jpeg?auto=compress&cs=tinysrgb&w=300" alt="Personalized treatment planning" loading="lazy">
+                        </div>
+                        <div class="why-choose-content">
+                            <h3><i class="fas fa-user-md" aria-hidden="true"></i> Personalized Care Plans</h3>
+                            <p>Every patient receives a customized treatment plan tailored to their unique needs, goals, and lifestyle.</p>
+                        </div>
+                    </div>
+
+                    <div class="why-choose-item animate-on-scroll">
+                        <div class="why-choose-image">
+                            <img src="https://cdn.pixabay.com/photo/2017/10/04/09/56/laboratory-2815641_640.jpg" alt="Evidence-based treatments" loading="lazy">
+                        </div>
+                        <div class="why-choose-content">
+                            <h3><i class="fas fa-flask" aria-hidden="true"></i> Evidence-Based Methods</h3>
+                            <p>We utilize the latest research and proven techniques to ensure optimal recovery outcomes.</p>
+                        </div>
+                    </div>
+
+                    <div class="why-choose-item animate-on-scroll">
+                        <div class="why-choose-image">
+                            <img src="https://images.unsplash.com/photo-1551601651-2a8555f1a136?auto=format&fit=crop&w=300&q=80" alt="Flexible scheduling" loading="lazy">
+                        </div>
+                        <div class="why-choose-content">
+                            <h3><i class="fas fa-calendar-check" aria-hidden="true"></i> Flexible Scheduling</h3>
+                            <p>Extended hours Monday through Saturday to accommodate your busy lifestyle and work commitments.</p>
+                        </div>
+                    </div>
+
+                    <div class="why-choose-item animate-on-scroll">
+                        <div class="why-choose-image">
+                            <img src="https://cdn.pixabay.com/photo/2021/10/11/17/54/doctor-6701410_640.jpg" alt="Insurance accepted" loading="lazy">
+                        </div>
+                        <div class="why-choose-content">
+                            <h3><i class="fas fa-file-medical" aria-hidden="true"></i> Insurance Accepted</h3>
+                            <p>We work with most major insurance providers and offer transparent pricing with no hidden fees.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Video Showcase Section -->
+        <section class="video-section" aria-label="Facility video showcase">
+            <div class="video-container">
+                <video autoplay muted loop playsinline poster="https://images.pexels.com/photos/6111610/pexels-photo-6111610.jpeg?auto=compress&cs=tinysrgb&w=1920">
+                    <source src="https://videos.pexels.com/video-files/6520300/6520300-uhd_2560_1440_25fps.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <div class="video-overlay">
+                    <div class="video-content">
+                        <h2>State-of-the-Art Facility</h2>
+                        <p>Experience cutting-edge rehabilitation technology and comfortable treatment spaces designed for your optimal recovery.</p>
+                        <a href="#contact" class="cta-button">Tour Our Facility</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section section-alt">
+            <div class="container">
+                <div class="about-content">
+                    <div class="about-image animate-on-scroll">
+                        <img src="https://images.pexels.com/photos/6111367/pexels-photo-6111367.jpeg?auto=compress&cs=tinysrgb&w=800" 
+                             alt="Modern physical therapy facility with professional equipment" 
+                             loading="lazy"
+                             style="width: 100%; height: 100%; object-fit: cover; border-radius: var(--border-radius);">
+                    </div>
+                    
+                    <div class="about-text animate-on-scroll">
+                        <p class="section-subtitle">About Thrive PT</p>
+                        <h2>Your Partner in Recovery and Wellness</h2>
+                        <p>Founded in 2010, Thrive Physical Therapy & Wellness has been serving the Knoxville community with compassionate, patient-centered care. Our team of licensed physical therapists combines clinical expertise with a genuine commitment to helping you achieve your health goals.</p>
+                        
+                        <p>We believe in treating the whole person, not just the injury. Through comprehensive assessments, personalized treatment plans, and ongoing education, we empower our patients to take control of their health and prevent future injuries.</p>
+
+                        <div class="stats-grid">
+                            <div class="stat">
+                                <span class="stat-number">5,000+</span>
+                                <span class="stat-label">Patients Treated</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number">95%</span>
+                                <span class="stat-label">Success Rate</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number">15+</span>
+                                <span class="stat-label">Years Experience</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number">4.9</span>
+                                <span class="stat-label">Star Rating</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section class="section">
+            <div class="container">
+                <div class="section-header animate-on-scroll">
+                    <p class="section-subtitle">Our Facility</p>
+                    <h2>Modern Treatment Spaces</h2>
+                    <p>Explore our state-of-the-art rehabilitation center</p>
+                </div>
+
+                <div class="gallery-grid">
+                    <div class="gallery-item animate-on-scroll">
+                        <img src="https://images.pexels.com/photos/6111610/pexels-photo-6111610.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Physical therapy treatment room" loading="lazy">
+                        <div class="gallery-caption">Treatment Rooms</div>
+                    </div>
+                    <div class="gallery-item animate-on-scroll">
+                        <img src="https://images.pexels.com/photos/6111612/pexels-photo-6111612.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Exercise and rehabilitation equipment" loading="lazy">
+                        <div class="gallery-caption">Exercise Area</div>
+                    </div>
+                    <div class="gallery-item animate-on-scroll">
+                        <img src="https://images.pexels.com/photos/6111619/pexels-photo-6111619.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Manual therapy session" loading="lazy">
+                        <div class="gallery-caption">Manual Therapy</div>
+                    </div>
+                    <div class="gallery-item animate-on-scroll">
+                        <img src="https://images.pexels.com/photos/5473184/pexels-photo-5473184.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Recovery and wellness area" loading="lazy">
+                        <div class="gallery-caption">Recovery Area</div>
+                    </div>
+                    <div class="gallery-item animate-on-scroll">
+                        <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=600&q=80" alt="Patient consultation with therapist" loading="lazy">
+                        <div class="gallery-caption">Consultations</div>
+                    </div>
+                    <div class="gallery-item animate-on-scroll">
+                        <img src="https://images.pexels.com/photos/6740756/pexels-photo-6740756.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Sports rehabilitation training" loading="lazy">
+                        <div class="gallery-caption">Sports Rehab</div>
+                    </div>
+                    <div class="gallery-item animate-on-scroll">
+                        <img src="https://images.pexels.com/photos/7520466/pexels-photo-7520466.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Modern waiting area" loading="lazy">
+                        <div class="gallery-caption">Waiting Area</div>
+                    </div>
+                    <div class="gallery-item animate-on-scroll">
+                        <img src="https://images.unsplash.com/photo-1559523161-0fc0d8b38a7a?auto=format&fit=crop&w=600&q=80" alt="Advanced therapy equipment" loading="lazy">
+                        <div class="gallery-caption">Advanced Equipment</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Team Section -->
+        <section id="team" class="section">
+            <div class="container">
+                <div class="section-header animate-on-scroll">
+                    <p class="section-subtitle">Meet Our Team</p>
+                    <h2>Expert Physical Therapists</h2>
+                    <p>Licensed, experienced professionals dedicated to your recovery</p>
+                </div>
+
+                <div class="team-grid">
+                    <article class="team-member animate-on-scroll">
+                        <div class="team-photo">
+                            <img src="https://images.pexels.com/photos/5215024/pexels-photo-5215024.jpeg?auto=compress&cs=tinysrgb&w=600" 
+                                 alt="Dr. Sarah Mitchell - Lead Physical Therapist" 
+                                 loading="lazy"
+                                 style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                        <div class="team-info">
+                            <h3 class="team-name">Dr. Sarah Mitchell</h3>
+                            <p class="team-title">DPT, Owner & Lead Therapist</p>
+                            <p class="team-bio">15+ years specializing in orthopedic and sports rehabilitation. Board certified in advanced manual therapy techniques.</p>
+                        </div>
+                    </article>
+
+                    <article class="team-member animate-on-scroll">
+                        <div class="team-photo">
+                            <img src="https://images.pexels.com/photos/5452293/pexels-photo-5452293.jpeg?auto=compress&cs=tinysrgb&w=600" 
+                                 alt="Dr. James Cooper - Sports Medicine Specialist" 
+                                 loading="lazy"
+                                 style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                        <div class="team-info">
+                            <h3 class="team-name">Dr. James Cooper</h3>
+                            <p class="team-title">DPT, Sports Medicine Specialist</p>
+                            <p class="team-bio">Former collegiate athlete with expertise in sports injury prevention and performance enhancement.</p>
+                        </div>
+                    </article>
+
+                    <article class="team-member animate-on-scroll">
+                        <div class="team-photo">
+                            <img src="https://images.pexels.com/photos/6111587/pexels-photo-6111587.jpeg?auto=compress&cs=tinysrgb&w=600" 
+                                 alt="Dr. Emily Rodriguez - Wellness Coordinator" 
+                                 loading="lazy"
+                                 style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                        <div class="team-info">
+                            <h3 class="team-name">Dr. Emily Rodriguez</h3>
+                            <p class="team-title">DPT, Wellness Coordinator</p>
+                            <p class="team-bio">Certified in functional movement screening and holistic wellness approaches to rehabilitation.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section id="testimonials" class="section testimonials-section">
+            <div class="container">
+                <div class="section-header animate-on-scroll">
+                    <p class="section-subtitle">Patient Stories</p>
+                    <h2>What Our Patients Say</h2>
+                    <p>Real results from real people in our community</p>
+                </div>
+
+                <div class="testimonials-slider" role="region" aria-label="Patient testimonials">
+                    <div class="testimonial active" role="article">
+                        <div class="testimonial-rating" aria-label="5 star rating">★★★★★</div>
+                        <p class="testimonial-text">After my knee surgery, I was worried I'd never run again. Dr. Mitchell and her team created a personalized rehab plan that got me back to marathons in just 6 months. Their expertise and encouragement made all the difference!</p>
+                        <div class="testimonial-author">
+                            <div class="testimonial-avatar" aria-hidden="true">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="testimonial-details">
+                                <p class="testimonial-name">John Martinez</p>
+                                <p class="testimonial-location">Knoxville, TN</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial" role="article">
+                        <div class="testimonial-rating" aria-label="5 star rating">★★★★★</div>
+                        <p class="testimonial-text">Chronic back pain had me missing work and unable to play with my kids. The team at Thrive didn't just treat my pain—they taught me how to prevent it. I'm pain-free for the first time in years!</p>
+                        <div class="testimonial-author">
+                            <div class="testimonial-avatar" aria-hidden="true">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="testimonial-details">
+                                <p class="testimonial-name">Lisa Chen</p>
+                                <p class="testimonial-location">Farragut, TN</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial" role="article">
+                        <div class="testimonial-rating" aria-label="5 star rating">★★★★★</div>
+                        <p class="testimonial-text">As a college athlete, I needed PT that understood the demands of my sport. Dr. Cooper's sports-specific approach got me back on the field stronger than ever. Highly recommend!</p>
+                        <div class="testimonial-author">
+                            <div class="testimonial-avatar" aria-hidden="true">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="testimonial-details">
+                                <p class="testimonial-name">Marcus Peterson</p>
+                                <p class="testimonial-location">Knoxville, TN</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="slider-controls">
+                    <button class="slider-button" id="prev-btn" aria-label="Previous testimonial">
+                        ‹
+                    </button>
+                    <button class="slider-button" id="next-btn" aria-label="Next testimonial">
+                        ›
+                    </button>
+                </div>
+
+                <div class="slider-dots" role="tablist" aria-label="Testimonial navigation">
+                    <button class="slider-dot active" aria-label="Testimonial 1" role="tab"></button>
+                    <button class="slider-dot" aria-label="Testimonial 2" role="tab"></button>
+                    <button class="slider-dot" aria-label="Testimonial 3" role="tab"></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Banner Section -->
+        <section class="cta-banner" aria-label="Schedule appointment call-to-action">
+            <div class="container">
+                <div class="cta-banner-content animate-on-scroll">
+                    <h2>Ready to Start Your Recovery Journey?</h2>
+                    <p>Schedule a free consultation with our expert physical therapists today and take the first step toward a pain-free life.</p>
+                    <div class="cta-banner-buttons">
+                        <a href="#contact" class="cta-button">Book Free Consultation</a>
+                        <a href="tel:+18655551234" class="cta-button cta-button-secondary">
+                            <i class="fas fa-phone-alt" aria-hidden="true"></i> Call (865) 555-1234
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section">
+            <div class="container">
+                <div class="section-header animate-on-scroll">
+                    <p class="section-subtitle">Get Started</p>
+                    <h2>Schedule Your Consultation</h2>
+                    <p>Take the first step toward recovery and wellness</p>
+                </div>
+
+                <div class="contact-grid">
+                    <div class="contact-info animate-on-scroll">
+                        <h3>Visit Our Clinic</h3>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon" aria-hidden="true"><i class="fas fa-map-marker-alt"></i></div>
+                            <div class="contact-details">
+                                <h3>Location</h3>
+                                <p>123 Wellness Way<br>Knoxville, TN 37902</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-icon" aria-hidden="true"><i class="fas fa-phone-alt"></i></div>
+                            <div class="contact-details">
+                                <h3>Phone</h3>
+                                <p><a href="tel:+18655551234">(865) 555-1234</a></p>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-icon" aria-hidden="true"><i class="fas fa-envelope"></i></div>
+                            <div class="contact-details">
+                                <h3>Email</h3>
+                                <p><a href="mailto:info@thrivept.com">info@thrivept.com</a></p>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-icon" aria-hidden="true"><i class="fas fa-clock"></i></div>
+                            <div class="contact-details">
+                                <h3>Hours</h3>
+                                <p>Monday - Friday: 7am - 7pm<br>
+                                Saturday: 8am - 2pm<br>
+                                Sunday: Closed</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form class="contact-form animate-on-scroll" id="contact-form" aria-label="Contact form">
+                        <div class="form-message" id="form-message" role="alert"></div>
+                        
+                        <div class="form-group">
+                            <label for="name" class="form-label">Full Name *</label>
+                            <input type="text" 
+                                   id="name" 
+                                   name="name" 
+                                   class="form-input" 
+                                   required 
+                                   aria-required="true"
+                                   autocomplete="name">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email" class="form-label">Email Address *</label>
+                            <input type="email" 
+                                   id="email" 
+                                   name="email" 
+                                   class="form-input" 
+                                   required 
+                                   aria-required="true"
+                                   autocomplete="email">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone" class="form-label">Phone Number</label>
+                            <input type="tel" 
+                                   id="phone" 
+                                   name="phone" 
+                                   class="form-input"
+                                   autocomplete="tel">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message" class="form-label">Message *</label>
+                            <textarea id="message" 
+                                      name="message" 
+                                      class="form-textarea" 
+                                      required 
+                                      aria-required="true"
+                                      placeholder="Tell us about your needs..."></textarea>
+                        </div>
+
+                        <button type="submit" class="form-button">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Thrive PT & Wellness</h3>
+                <p>Your trusted partner in physical therapy and wellness in Knoxville, Tennessee.</p>
+                <div class="social-links">
+                    <a href="#" class="social-link" aria-label="Facebook">
+                        <i class="fab fa-facebook-f" aria-hidden="true"></i>
+                    </a>
+                    <a href="#" class="social-link" aria-label="Instagram">
+                        <i class="fab fa-instagram" aria-hidden="true"></i>
+                    </a>
+                    <a href="#" class="social-link" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in" aria-hidden="true"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#team">Our Team</a></li>
+                    <li><a href="#testimonials">Testimonials</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <p>123 Wellness Way<br>Knoxville, TN 37902</p>
+                <p><a href="tel:+18655551234">(865) 555-1234</a></p>
+                <p><a href="mailto:info@thrivept.com">info@thrivept.com</a></p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2025 Thrive Physical Therapy & Wellness. All rights reserved. | 
+               <a href="#privacy">Privacy Policy</a> | 
+               <a href="#terms">Terms of Service</a></p>
+        </div>
+    </footer>
+
+    <!-- Modal Example -->
+    <div class="modal" id="appointment-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-content">
+            <button class="modal-close" id="modal-close" aria-label="Close modal">×</button>
+            <h2 id="modal-title">Book Your Appointment</h2>
+            <p>Ready to start your journey to wellness? Call us at <a href="tel:+18655551234">(865) 555-1234</a> or fill out the contact form below.</p>
+        </div>
+    </div>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-to-top" id="scrollToTop" aria-label="Scroll to top">
+        <i class="fas fa-arrow-up" aria-hidden="true"></i>
+    </button>
+
+    <script>
+        // ============================================
+        // MOBILE NAVIGATION TOGGLE
+        // ============================================
+        const navToggle = document.querySelector('.nav-toggle');
+        const navMenu = document.querySelector('.nav-menu');
+
+        navToggle.addEventListener('click', () => {
+            const isExpanded = navToggle.getAttribute('aria-expanded') === 'true';
+            navToggle.setAttribute('aria-expanded', !isExpanded);
+            navMenu.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking nav links
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                navToggle.setAttribute('aria-expanded', 'false');
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!navToggle.contains(e.target) && !navMenu.contains(e.target)) {
+                navToggle.setAttribute('aria-expanded', 'false');
+                navMenu.classList.remove('active');
+            }
+        });
+
+        // ============================================
+        // SCROLL ANIMATIONS (Intersection Observer)
+        // ============================================
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animated');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all elements with animate-on-scroll class
+        document.querySelectorAll('.animate-on-scroll').forEach(el => {
+            observer.observe(el);
+        });
+
+        // ============================================
+        // TESTIMONIALS SLIDER
+        // ============================================
+        let currentSlide = 0;
+        const testimonials = document.querySelectorAll('.testimonial');
+        const dots = document.querySelectorAll('.slider-dot');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+
+        function showSlide(index) {
+            // Wrap around
+            if (index >= testimonials.length) {
+                currentSlide = 0;
+            } else if (index < 0) {
+                currentSlide = testimonials.length - 1;
+            } else {
+                currentSlide = index;
+            }
+
+            // Update slides
+            testimonials.forEach((slide, i) => {
+                slide.classList.remove('active');
+                if (i === currentSlide) {
+                    slide.classList.add('active');
+                }
+            });
+
+            // Update dots
+            dots.forEach((dot, i) => {
+                dot.classList.remove('active');
+                if (i === currentSlide) {
+                    dot.classList.add('active');
+                }
+            });
+        }
+
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+        }
+
+        function prevSlide() {
+            showSlide(currentSlide - 1);
+        }
+
+        // Event listeners
+        prevBtn.addEventListener('click', prevSlide);
+        nextBtn.addEventListener('click', nextSlide);
+
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => showSlide(index));
+        });
+
+        // Auto-advance slides every 6 seconds
+        let slideInterval = setInterval(nextSlide, 6000);
+
+        // Pause auto-advance on hover
+        const sliderContainer = document.querySelector('.testimonials-slider');
+        sliderContainer.addEventListener('mouseenter', () => {
+            clearInterval(slideInterval);
+        });
+
+        sliderContainer.addEventListener('mouseleave', () => {
+            slideInterval = setInterval(nextSlide, 6000);
+        });
+
+        // Keyboard navigation for slider
+        document.addEventListener('keydown', (e) => {
+            if (e.target.closest('.testimonials-slider')) {
+                if (e.key === 'ArrowLeft') {
+                    prevSlide();
+                } else if (e.key === 'ArrowRight') {
+                    nextSlide();
+                }
+            }
+        });
+
+        // ============================================
+        // SMOOTH SCROLL WITH VIEW TRANSITIONS API
+        // ============================================
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    // Check if View Transitions API is supported
+                    if (document.startViewTransition) {
+                        document.startViewTransition(() => {
+                            targetElement.scrollIntoView({ behavior: 'smooth' });
+                        });
+                    } else {
+                        // Fallback to standard smooth scroll
+                        targetElement.scrollIntoView({ behavior: 'smooth' });
+                    }
+                }
+            });
+        });
+
+        // ============================================
+        // CONTACT FORM HANDLING
+        // ============================================
+        const contactForm = document.getElementById('contact-form');
+        const formMessage = document.getElementById('form-message');
+
+        contactForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = new FormData(contactForm);
+            const data = Object.fromEntries(formData);
+            
+            // Disable submit button and show loading
+            const submitBtn = contactForm.querySelector('.form-button');
+            const originalText = submitBtn.textContent;
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = 'Sending... <span class="spinner"></span>';
+            
+            // Simulate form submission (replace with actual API call)
+            try {
+                // Simulate API delay
+                await new Promise(resolve => setTimeout(resolve, 1500));
+                
+                // Success
+                formMessage.className = 'form-message success';
+                formMessage.textContent = 'Thank you! We\'ll contact you within 24 hours.';
+                contactForm.reset();
+                
+                // Hide message after 5 seconds
+                setTimeout(() => {
+                    formMessage.style.display = 'none';
+                }, 5000);
+                
+            } catch (error) {
+                // Error
+                formMessage.className = 'form-message error';
+                formMessage.textContent = 'Oops! Something went wrong. Please call us instead.';
+            } finally {
+                // Re-enable submit button
+                submitBtn.disabled = false;
+                submitBtn.textContent = originalText;
+            }
+        });
+
+        // ============================================
+        // MODAL FUNCTIONALITY
+        // ============================================
+        const modal = document.getElementById('appointment-modal');
+        const modalClose = document.getElementById('modal-close');
+
+        // Function to open modal
+        function openModal() {
+            if (document.startViewTransition) {
+                document.startViewTransition(() => {
+                    modal.classList.add('active');
+                });
+            } else {
+                modal.classList.add('active');
+            }
+            
+            // Focus management for A11y
+            modalClose.focus();
+            
+            // Trap focus in modal
+            document.addEventListener('keydown', trapFocus);
+        }
+
+        // Function to close modal
+        function closeModal() {
+            if (document.startViewTransition) {
+                document.startViewTransition(() => {
+                    modal.classList.remove('active');
+                });
+            } else {
+                modal.classList.remove('active');
+            }
+            
+            // Remove focus trap
+            document.removeEventListener('keydown', trapFocus);
+        }
+
+        // Trap focus within modal
+        function trapFocus(e) {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+            
+            if (e.key === 'Tab') {
+                const focusableElements = modal.querySelectorAll(
+                    'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+                );
+                const firstElement = focusableElements[0];
+                const lastElement = focusableElements[focusableElements.length - 1];
+
+                if (e.shiftKey && document.activeElement === firstElement) {
+                    lastElement.focus();
+                    e.preventDefault();
+                } else if (!e.shiftKey && document.activeElement === lastElement) {
+                    firstElement.focus();
+                    e.preventDefault();
+                }
+            }
+        }
+
+        // Event listeners for modal
+        modalClose.addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        // ============================================
+        // HEADER SCROLL EFFECT
+        // ============================================
+        let lastScroll = 0;
+        const header = document.querySelector('.header');
+
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            
+            // Add shadow on scroll
+            if (currentScroll > 0) {
+                header.style.boxShadow = 'var(--shadow-md)';
+            } else {
+                header.style.boxShadow = 'var(--shadow-sm)';
+            }
+            
+            lastScroll = currentScroll;
+        });
+
+        // ============================================
+        // PERFORMANCE: LAZY LOADING IMAGES
+        // ============================================
+        if ('loading' in HTMLImageElement.prototype) {
+            const images = document.querySelectorAll('img[loading="lazy"]');
+            images.forEach(img => {
+                img.src = img.dataset.src;
+            });
+        } else {
+            // Fallback for browsers that don't support lazy loading
+            const script = document.createElement('script');
+            script.src = 'https://cdnjs.cloudflare.com/ajax/libs/lazysizes/5.3.2/lazysizes.min.js';
+            document.body.appendChild(script);
+        }
+
+        // ============================================
+        // ACCESSIBILITY: Focus visible polyfill
+        // ============================================
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Tab') {
+                document.body.classList.add('user-is-tabbing');
+            }
+        });
+
+        document.addEventListener('mousedown', () => {
+            document.body.classList.remove('user-is-tabbing');
+        });
+
+        // ============================================
+        // SCROLL TO TOP BUTTON
+        // ============================================
+        const scrollToTopBtn = document.getElementById('scrollToTop');
+
+        // Show/hide button based on scroll position
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                scrollToTopBtn.classList.add('visible');
+            } else {
+                scrollToTopBtn.classList.remove('visible');
+            }
+        });
+
+        // Scroll to top with View Transitions API support
+        scrollToTopBtn.addEventListener('click', () => {
+            if (document.startViewTransition) {
+                document.startViewTransition(() => {
+                    window.scrollTo({
+                        top: 0,
+                        behavior: 'smooth'
+                    });
+                });
+            } else {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            }
+        });
+
+        // ============================================
+        // CONSOLE MESSAGE
+        // ============================================
+        console.log('%cThrive PT & Wellness', 'font-size: 20px; color: #0066CC; font-weight: bold;');
+        console.log('%cBuilt with modern web standards | Mobile-First | A11y Accessible', 'font-size: 12px; color: #5D6D7E;');
+    </script>
+</body>
+</html>
